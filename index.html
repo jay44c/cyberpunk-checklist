@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cyberpunk 2077 + Phantom Liberty - Checklist Complète</title>
+    <title>Cyberpunk 2077 + PL + 2.5 - Tracker Définitif</title>
     <style>
         :root {
             --bg-color: #0b0c10;
@@ -12,6 +12,7 @@
             --neon-cyan: #00f0ff;
             --neon-purple: #d600ff;
             --neon-red: #ff003c;
+            --neon-orange: #ff9100;
             --neon-green: #05ffa1;
             --text-color: #c5c6c7;
             --muted-text: #8892b0;
@@ -26,7 +27,7 @@
         }
 
         .container {
-            max-width: 920px;
+            max-width: 940px;
             margin: auto;
         }
 
@@ -44,6 +45,19 @@
             margin: 0;
             font-size: 1.45rem;
             text-shadow: 0 0 10px rgba(252, 238, 10, 0.4);
+        }
+
+        .alert-legend {
+            background: rgba(255, 0, 60, 0.1);
+            border: 1px solid var(--neon-red);
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
         }
 
         .progress-box {
@@ -86,9 +100,7 @@
             margin-bottom: 20px;
         }
 
-        .category.pl {
-            border-left: 4px solid var(--neon-green);
-        }
+        .category.pl { border-left-color: var(--neon-green); }
 
         h2 {
             color: var(--neon-cyan);
@@ -98,9 +110,7 @@
             font-size: 1.2rem;
         }
 
-        .category.pl h2 {
-            color: var(--neon-green);
-        }
+        .category.pl h2 { color: var(--neon-green); }
 
         h3 {
             color: var(--neon-yellow);
@@ -110,11 +120,7 @@
             margin: 14px 0 8px 0;
         }
 
-        ul {
-            list-style: none;
-            padding-left: 0;
-            margin: 0;
-        }
+        ul { list-style: none; padding-left: 0; margin: 0; }
 
         .quest-block {
             margin-bottom: 8px;
@@ -157,13 +163,8 @@
             height: 15px;
         }
 
-        input[type="checkbox"]:checked {
-            background: var(--neon-yellow);
-        }
-
-        .sub-row input[type="checkbox"]:checked {
-            background: var(--neon-cyan);
-        }
+        input[type="checkbox"]:checked { background: var(--neon-yellow); }
+        .sub-row input[type="checkbox"]:checked { background: var(--neon-cyan); }
 
         input[type="checkbox"]:checked::before {
             content: "✓";
@@ -172,29 +173,52 @@
             font-weight: bold;
         }
 
-        .text-done {
-            text-decoration: line-through;
-            opacity: 0.45;
-        }
+        .text-done { text-decoration: line-through; opacity: 0.45; }
 
         .req {
             display: block;
             font-size: 0.78rem;
             color: var(--muted-text);
             margin-top: 2px;
+            line-height: 1.3;
         }
 
+        /* BADGES */
         .badge-weapon { color: var(--neon-yellow); font-weight: 600; }
         .badge-armor { color: var(--neon-purple); font-weight: 600; }
-        .badge-missable { color: var(--neon-red); font-weight: bold; }
+        .tag-missable {
+            background: rgba(255, 0, 60, 0.2);
+            color: var(--neon-red);
+            border: 1px solid var(--neon-red);
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 1px 5px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+        .tag-timer {
+            background: rgba(255, 145, 0, 0.2);
+            color: var(--neon-orange);
+            border: 1px solid var(--neon-orange);
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 1px 5px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <h1>Cyberpunk 2077 + Phantom Liberty // Tracker</h1>
+        <h1>Cyberpunk 2077 + PL + 2.5 // Tracker</h1>
     </header>
+
+    <div class="alert-legend">
+        <span><strong style="color:var(--neon-red)">⚠️ MANQUABLE DÉFINITIVEMENT</strong> = Lieu inaccessible après ou mauvais choix irréversible.</span>
+        <span><strong style="color:var(--neon-orange)">⏳ TEMPS LIMITÉ</strong> = Échoue si vous attendez plusieurs jours in-game.</span>
+    </div>
 
     <div class="progress-box">
         <span id="counter">0 / 0 complétés</span>
@@ -210,27 +234,24 @@
         <h3>Missions Principales</h3>
         <ul>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Le Sauvetage</strong> (The Rescue)</span></div>
-            </li>
-            <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Le Charcudoc</strong> ➔ <strong>Le Rendez-vous</strong></span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Le Sauvetage</strong> ➔ <strong>Le Charcudoc</strong> ➔ <strong>Le Rendez-vous</strong></span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>La Collecte</strong> (The Pickup)</span></div>
-                <span class="req">🔒 Tuer Royce + s'allier à Meredith = débloque <em>Sir John</em> | Épargner Dum Dum = <em>Doom Doom</em> à l'Acte 2.</span>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Chaos (sur Royce)</span></div>
+                <span class="req">🔒 <span class="tag-missable">⚠️ Choix irréversible</span> : Pour <em>Sir John</em> ➔ S'allier à Meredith Stout + tuer Royce. Pour <em>Doom Doom</em> (Acte 2) ➔ Épargner impérativement Dum Dum.</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Chaos (sur le corps de Royce si éliminé)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>L'Information</strong> (The Information)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Le Casse</strong> (The Heist)</span></div>
-                <span class="req">🔒 <span class="badge-missable">⚠️ Crucial :</span> Renvoyer Jackie chez sa famille (Mama Welles) pour la quête <em>Heroes</em>.</span>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Kongou <span class="badge-missable">(⚠️ Table de chevet de Yorinobu)</span></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Couteau : Nehan <span class="badge-missable">(⚠️ Sur le cadavre de Saburo)</span></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Katana : Satori <span class="badge-missable">(⚠️ Dans l'AV sur le toit)</span></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Veste de Saburo Arasaka (dans l'AV)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Tenue de Yorinobu (valise dans la chambre)</span></div>
+                <span class="req">🔒 <span class="tag-missable">⚠️ PIÈGE MORTEL FIN DE QUÊTE</span> : Quand Delamain demande quoi faire du corps de Jackie, choisissez <strong>« Sa famille / Mama Welles »</strong> ou <strong>« Attends-moi ici »</strong>. NE JAMAIS l'envoyer chez Viktor (sinon <em>La Chingona Dorada</em> est perdue à jamais) !</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Kongou <span class="tag-missable">⚠️ Table de chevet de Yorinobu avant de se cacher</span></span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Couteau : Nehan <span class="tag-missable">⚠️ Sur le cadavre de Saburo Arasaka au sol</span></span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Katana : Satori <span class="tag-missable">⚠️ DANS L'AV SUR LE TOIT (monter l'escalier avant de fuir par la fenêtre)</span></span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Veste de Saburo Arasaka <span class="tag-missable">⚠️ Dans la valise de l'AV sur le toit</span></span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Tenue de Yorinobu <span class="tag-missable">⚠️ Dans la valise au pied du lit</span></span></div>
             </li>
         </ul>
 
@@ -238,14 +259,11 @@
         <ul>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Chacun cherche son chat</strong> (The Gun)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Dying Night (armurerie de Wilson)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Dying Night (offert gratuitement par Wilson)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Sacrum Profanum</strong> (Docks de Northside)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Mitraillette : Fenrir (table près du moine)</span></div>
-            </li>
-            <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Le Don</strong> (The Gift)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Sacrum Profanum</strong> (Northside)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Mitraillette thermique : Fenrir (sur la table près du moine)</span></div>
             </li>
         </ul>
     </div>
@@ -254,24 +272,25 @@
     <div class="category">
         <h2>ACTE 2 : Night City s'ouvre</h2>
 
-        <h3>Conséquences Immédiates & Début d'Acte</h3>
+        <h3>Conséquences Immédiates</h3>
         <ul>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Heroes</strong> (Jackie Welles)</span></div>
-                <span class="req">🔒 24h après l'Ofrenda, revenir au bar El Coyote Cojo.</span>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolets jumeaux : La Chingona Dorada (sur l'autel)</span></div>
+                <span class="req">🔒 <span class="tag-missable">⚠️ Manquable si mauvais choix au Casse</span> : Faire l'Ofrenda ➔ Revenir 24h après au El Coyote Cojo.</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolets jumeaux : La Chingona Dorada (sur l'autel de Jackie)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Venus in Furs</strong> (Meredith Stout)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔨 Masse : Sir John Phallustiff (au No-Tell Motel)</span></div>
+                <span class="req">🔒 Débloquée par SMS si vous avez aidé Meredith à l'Acte 1 ➔ No-Tell Motel.</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔨 Masse : Sir John Phallustiff (sur le lit)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Atelier de Judy (Lizzie's Bar)</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet Tech : Lizzie (au sous-sol)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Atelier de Judy au Lizzie's Bar</strong> (Exploration)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet Tech : Lizzie (posé sur la table au sous-sol)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Le Pistolet</strong> (Shoot to Thrill)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Lexington Competitor (tournoi de Wilson)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Le Pistolet</strong> (Shoot to Thrill - Wilson)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Lexington Competitor (remporter le concours de tir)</span></div>
             </li>
         </ul>
 
@@ -279,25 +298,25 @@
         <ul>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Automatic Love</strong> ➔ <strong>The Space in Between</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔨 Masse : Cottonmouth (lit d'examen de Fingers)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔨 Canne électrique : Cottonmouth (sur le lit d'examen de Fingers)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Disasterpiece</strong> ➔ <strong>Double Life</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Katana thermique : Errata (fourneau de la fonderie)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Katana thermique : Errata (dans le fourneau de la fonderie)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Both Sides, Now</strong> ➔ <strong>Ex-Factor</strong> ➔ <strong>Talkin' 'bout a Revolution</strong></span></div>
-                <span class="req">🔒 Attendre 24h/48h entre chaque appel après <em>Double Life</em>.</span>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Pisces</strong></span></div>
-                <span class="req">🔒 <span class="badge-missable">⚠️ Crucial :</span> Refusez l'argent de Maiko pour préserver la fin avec Judy.</span>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Katana : Tsumetogi (table de réunion du penthouse)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Pisces</strong> (Poissons)</span></div>
+                <span class="req">🔒 <span class="tag-missable">⚠️ CHOIX CRUCIAL MAÎTRE</span> : <strong>REFUSEZ L'ARGENT DE MAIKO</strong> ! Si vous acceptez son fric, Judy coupe les ponts et sa dernière quête est supprimée !</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Katana : Tsumetogi (sur la table de réunion de Hiromi)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Pyramid Song</strong> (Fin d'arc Judy)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil à pompe : Mox (laissé par Judy sur sa table)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Armure : Tenue MaxTac (chambre de Judy si romance)</span></div>
+                <span class="req">🔒 Accessible uniquement si vous n'avez pas trahi Judy dans <em>Pisces</em>.</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil à pompe : Mox (sur le plan de travail de Judy chez elle)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Armure : Tenue MaxTac complète (dans sa chambre si romance)</span></div>
             </li>
         </ul>
 
@@ -305,19 +324,19 @@
         <ul>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Ghost Town</strong> ➔ <strong>Life During Wartime</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil sniper Tech : Widow Maker (sur Nash dans la mine)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil sniper Tech : Widow Maker (sur le corps de Nash dans la mine)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Riders on the Storm</strong></span></div>
-                <span class="req">🔒 <span class="badge-missable">⚠️ Limite 24h réelles en jeu</span> pour rejoindre Panam après son appel.</span>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Sniper silencieux : Overwatch (offert par Panam)</span></div>
+                <span class="req">🔒 <span class="tag-timer">⏳ CHRONO 24H EN JEU</span> : Dès l'appel de Panam, rejoignez-la vite ! Si vous tardez plusieurs jours, Saul meurt, Panam vous renie et l'arme est perdue !</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Sniper silencieux : Overwatch (offert par Panam à la fin)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>With a Little Help from My Friends</strong> ➔ <strong>Queen of the Highway</strong></span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>I'll Fly Away</strong> (Quête de Mitch au camp nomade)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Couteau : Stinger (souvenir de Scorpion via Mitch)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>I'll Fly Away</strong> (Quête de Mitch au cimetière nomade)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Couteau de lancer : Stinger (souvenir de Scorpion)</span></div>
             </li>
         </ul>
 
@@ -332,7 +351,7 @@
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Search and Destroy</strong></span></div>
-                <span class="req">🔒 <span class="badge-missable">⚠️ Secret :</span> Cassez le mur fissuré à gauche pour sauver Takemura !</span>
+                <span class="req">🔒 <span class="tag-missable">⚠️ SECRET MANQUABLE</span> : Ne fuyez pas bêtement par la sortie ! Cassez le mur fissuré à gauche pour remonter et **sauver Takemura**.</span>
             </li>
         </ul>
 
@@ -340,30 +359,27 @@
         <ul>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>M'ap Tann Pèlen</strong> ➔ <strong>I Walk the Line</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔨 Marteau : Sasquatch's Hammer (sur Matilda K. Rose)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔨 Marteau lourd : Sasquatch's Hammer (sur Matilda K. Rose)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Transmission</strong></span></div>
-                <span class="req">🔒 <strong>CLÉ DU DLC :</strong> Dès la fin de cette quête, Songbird vous appelle ➔ Débloque Phantom Liberty.</span>
+                <span class="req">🔒 <strong>ACCÈS AU DLC :</strong> Songbird vous appelle dès la sortie ➔ Débloque Phantom Liberty.</span>
             </li>
         </ul>
 
         <h3>Arc River Ward & Famille Peralez</h3>
         <ul>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>I Fought the Law</strong> (Street Cred 12+)</span></div>
-            </li>
-            <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>The Hunt</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔨 Masse : Tinker Bell (sous le lit dans la ferme)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>I Fought the Law</strong> (Street Cred 12+) ➔ <strong>The Hunt</strong></span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔨 Masse : Tinker Bell (sous le lit dans la chambre secrète de la ferme)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Following the River</strong> ➔ <strong>Dream On</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Crash (offert par River)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Crash (offert par River à la fin du dîner)</span></div>
             </li>
         </ul>
 
-        <h3>Arc Johnny Silverhand & Kerry Eurodyne</h3>
+        <h3>Arc Johnny Silverhand & Panoplie Complète</h3>
         <ul>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Tapeworm</strong> (Hôtel Pistis Sophia)</span></div>
@@ -371,40 +387,48 @@
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Chippin' In</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Malorian Arms 3516 (sur Grayson)</span></div>
+                <span class="req">🔒 Épargnez Grayson pour obtenir la clé du conteneur de la Porsche 911. Soyez critique mais ouvert avec Johnny au champ de pétrole pour la fin secrète.</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Malorian Arms 3516 (sur Grayson sur l'Ebunike)</span></div>
                 <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Veste Samurai Replica (offerte par Rogue)</span></div>
                 <div class="sub-row"><input type="checkbox"><span class="badge-armor">🕶️ Vêtement : Lunettes d'aviateur de Johnny</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Contrat : Psychofan</strong> (Heywood)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Pantalon de Johnny (dans la valise)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Pantalon de Johnny (dans la valise de la chambre de Kerry)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Contrat : Héritage Familial</strong> (Westbrook)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Chaussures de Johnny (dans le casier)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Chaussures de Johnny (dans le casier avec la puce)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Second Conflict</strong> (Totentanz)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Doom Doom (sur Dum Dum si vivant)</span></div>
+                <span class="req">🔒 <span class="tag-missable">⚠️ Uniquement si Dum Dum a survécu à l'Acte 1 !</span></span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Doom Doom (sur le corps de Dum Dum au club)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>A Like Supreme</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Archangel (offert par Kerry)</span></div>
-            </li>
-            <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Arc Final Kerry : Rebel Rebel ➔ Boat Drinks</strong></span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>A Like Supreme</strong> ➔ <strong>Rebel Rebel ➔ Boat Drinks</strong></span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Archangel (offert par Kerry après le concert)</span></div>
             </li>
         </ul>
 
-        <h3>Missions Secondaires & Équipements du Monde</h3>
+        <h3>Quêtes Patch 2.5 & Monde Ouvert</h3>
         <ul>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Over the Edge</strong> (Quête Edgerunners)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Veste de David Martinez (laissée par Falco)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Répression</strong> (Clampdown - Patch 2.5)</span></div>
+                <span class="req">🔒 2 contrats pour Wakako ➔ Répondre à son SMS.</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver Tech : Coronation (sous le banc)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Tenue 5 pièces de King (Edgerunners 2)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Machine Gun</strong> (Ruelle de Vista Del Rey)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet parlant : Skippy</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Welcome to Paradise</strong> (Patch 2.5 - Street Cred 15)</span></div>
+            </li>
+            <li class="quest-block">
+                <div class="quest-row"><input type="checkbox"><span><strong>Over the Edge</strong> (Quête Edgerunners)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Veste de David Martinez (déposée par Falco)</span></div>
+            </li>
+            <li class="quest-block">
+                <div class="quest-row"><input type="checkbox"><span><strong>Machine Gun</strong> (Heywood)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet parlant : Skippy (dans la ruelle)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Big in Japan</strong> (Afterlife)</span></div>
@@ -412,91 +436,74 @@
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Stadium Love</strong> (6th Street)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil d'assaut : Divided We Stand (concours de tir)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil : Divided We Stand (concours de tir)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Send in the Clowns</strong></span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Send in the Clowns</strong> (Ozob)</span></div>
                 <div class="sub-row"><input type="checkbox"><span class="badge-weapon">💣 Grenade : Nez d'Ozob (schéma)</span></div>
-            </li>
-            <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Epistrophy</strong> ➔ <strong>Don't Lose Your Mind</strong> (Delamain)</span></div>
-            </li>
-            <!-- AJOUTS PATCH 2.5 -->
-            <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Répression</strong> (Clampdown - Patch 2.5)</span></div>
-                <span class="req">🔒 Finir <em>Le Casse</em> + 2 contrats pour Wakako ➔ Répondre à son SMS.</span>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver Tech : Coronation (dans le colis sous le banc)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Tenue 5 pièces de King (Edgerunners 2)</span></div>
-            </li>
-            <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Welcome to Paradise</strong> (Patch 2.5)</span></div>
-                <span class="req">🔒 Finir <em>Le Casse</em> + Réputation niveau 15 ➔ Répondre au SMS d'Aera à Kabuki.</span>
             </li>
         </ul>
     </div>
 
-    <!-- PHANTOM LIBERTY (EXTENSION) -->
+    <!-- PHANTOM LIBERTY -->
     <div class="category pl">
         <h2>EXTENSION : Phantom Liberty (Dogtown)</h2>
-        <span class="req">🔒 Débloquée dès la fin de <em>Transmission</em>. Vous pouvez l'explorer avant le grand final de l'Acte 3.</span>
 
         <h3>Trame Principale de Dogtown</h3>
         <ul>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Dog Eat Dog</strong> ➔ <strong>Hole in the Sky</strong> ➔ <strong>Spider and the Fly</strong></span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Dog Eat Dog</strong> ➔ <strong>Spider and the Fly</strong></span></div>
                 <div class="sub-row"><input type="checkbox"><span class="badge-weapon">⚙️ Noyau actif de Chimère (pour fabriquer un mod/arme iconique)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Lucretia My Reflection</strong> (Planque de Kress Street avec Reed)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil d'assaut : Hawk (posé sur la table dans la planque)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Lucretia My Reflection</strong> (Planque Kress Street)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil d'assaut : Hawk (sur la table dans la planque)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>The Damned</strong> ➔ <strong>Get It Together</strong></span></div>
-            </li>
-            <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>You Know My Name</strong> (Infiltration du Black Sapphire)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>You Know My Name</strong> (Infiltration Black Sapphire)</span></div>
                 <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet silencieux : Her Majesty (offert par Alex)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil sniper Tech : Rasetsu (utilisé lors de la mission)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil sniper Tech : Rasetsu (utilisé dans la mission)</span></div>
                 <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Combinaison de plongée tactique</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>I've Seen That Face, Before</strong></span></div>
-                <span class="req">🔒 Téléchargez les données d'Aurore pour débloquer la quête <em>Voodoo Treasure</em>.</span>
+                <span class="req">🔒 <span class="tag-missable">⚠️ ATTENTION DANS LE COFFRE</span> : Attendez et écoutez la conversation secrète d'Aurore et Aymeric jusqu'au bout avant d'agir ! Débloque la quête <em>Voodoo Treasure</em>.</span>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Firestarter</strong> (Le Stade de Kurt Hansen)</span></div>
-                <span class="req">🔒 <span class="badge-missable">⚠️ GRAND EMBRANCHEMENT :</span> Aider Songbird ou Reed. Looter le cadavre d'Hansen.</span>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Couteau : Fang (sur Kurt Hansen)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Bald Eagle (sur Kurt Hansen)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Mitrailleuse LMG : Wild Dog (sur Kurt Hansen)</span></div>
-            </li>
-        </ul>
-
-        <h3>Voie 1 : Si vous aidez Songbird</h3>
-        <ul>
-            <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>The Killing Moon</strong> (Le Spatioport Orbital Air)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet Tech : Pariah (sur Reed lors de la confrontation)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Firestarter</strong> (Stade de Kurt Hansen)</span></div>
+                <span class="req">🔒 <span class="tag-missable">⚠️ FOUILLE IMMÉDIATE</span> : Pillez impérativement le corps de Kurt Hansen au sol avant de fuir !</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🗡️ Couteau : Fang <span class="tag-missable">⚠️ Sur le corps de Kurt Hansen</span></span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Bald Eagle <span class="tag-missable">⚠️ Sur le corps de Kurt Hansen</span></span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Mitrailleuse LMG : Wild Dog <span class="tag-missable">⚠️ Sur le corps de Kurt Hansen</span></span></div>
             </li>
         </ul>
 
-        <h3>Voie 2 : Si vous aidez Reed</h3>
+        <h3>Embranchement Final : Voie Songbird (Trahir Reed)</h3>
         <ul>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Black Steel in the Hour of Chaos</strong> ➔ <strong>Somewhat Damaged</strong></span></div>
-                <span class="req">🔒 Infiltration du complexe Cynosure d'Arasaka / Militech.</span>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Plan SMG du Mur Noir : Erebus (ou Deck Militech Canto Mk.6)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>The Killing Moon</strong> (Spatioport Orbital Air)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet Tech : Pariah <span class="tag-missable">⚠️ Sur Reed lors de la confrontation finale</span></span></div>
+            </li>
+        </ul>
+
+        <h3>Embranchement Final : Voie Reed (Trahir Songbird)</h3>
+        <ul>
+            <li class="quest-block">
+                <div class="quest-row"><input type="checkbox"><span><strong>Black Steel...</strong> ➔ <strong>Somewhat Damaged</strong> (Complexe Cynosure)</span></div>
+                <span class="req">🔒 Récupérer le schéma dans le labo et le composant dans la salle du cœur.</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 SMG du Mur Noir : Erebus (ou cyberdeck Militech Canto Mk.6)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Leave in Silence</strong> / <strong>Four Score and Seven</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Ol' Reliable (offert ou récupéré)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Ol' Reliable (récupéré ou offert)</span></div>
             </li>
         </ul>
 
-        <h3>Contrats de Mr. Hands & Quêtes de Dogtown</h3>
+        <h3>Contrats & Quêtes de Dogtown</h3>
         <ul>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Voodoo Treasure</strong> (Trouver la cachette secrète de Slider)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Voodoo Treasure</strong> (Planque de Slider)</span></div>
+                <span class="req">🔒 <span class="tag-missable">⚠️ Uniquement si conversation écoutée dans le coffre !</span></span>
                 <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver Tech : Gris-Gris (dans la planque secrète)</span></div>
             </li>
             <li class="quest-block">
@@ -509,22 +516,18 @@
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Contrat : L'Homme qui a tué Jason Foreman</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil à pompe double canon : Dezerter (cachette de Rinder)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil à pompe : Dezerter (cachette de Rinder)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Contrat : Spy in the Jungle</strong></span></div>
                 <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Cheetah (sur Boris Ribakov)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Shot by Both Sides</strong> (Bree et Dante)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Riskit (sur Dante) / Ambition (sur Bree)</span></div>
-            </li>
-            <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Dazed and Confused</strong> (Lina Malina)</span></div>
                 <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔨 Batte de baseball : Baby Boomer (offerte à la fin)</span></div>
             </li>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Run This Town</strong> (Succession de Dogtown avec Mr. Hands)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Run This Town</strong> (Mr. Hands)</span></div>
                 <div class="sub-row"><input type="checkbox"><span class="badge-armor">🦺 Vêtement : Costume complet d'Aguilar</span></div>
             </li>
         </ul>
@@ -535,21 +538,21 @@
         <h2>ACTE 3 : Dénouement & Post-Game</h2>
         <ul>
             <li class="quest-block">
-                <div class="quest-row"><input type="checkbox"><span><strong>Nocturne Op55N1</strong> (Point de non-retour à l'Embers)</span></div>
+                <div class="quest-row"><input type="checkbox"><span><strong>Nocturne Op55N1</strong> (Point de non-retour au restaurant Embers)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Fin Johnny & Rogue</strong></span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil d'assaut : Prejudice (bar de l'Afterlife)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Pride (ramassé après le combat final)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil d'assaut : Prejudice (bar de l'Afterlife avant l'assaut)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Pistolet : Pride (ramassé au sol après le boss final)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Fin Nomade</strong> (Avec Panam)</span></div>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Amnesty (concours de tir de Cassidy)</span></div>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Revolver : Amnesty (concours de tir de Cassidy au camp)</span></div>
             </li>
             <li class="quest-block">
                 <div class="quest-row"><input type="checkbox"><span><strong>Post-Game / Navire Ebunike</strong></span></div>
-                <span class="req">🔒 Avec la clé de Smasher après avoir fini le jeu.</span>
-                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil à pompe : Ba Xing Chong (plan dans la salle fermée)</span></div>
+                <span class="req">🔒 Recharger "Un contrat de plus" avec la clé d'Adam Smasher.</span>
+                <div class="sub-row"><input type="checkbox"><span class="badge-weapon">🔫 Fusil à pompe intelligent : Ba Xing Chong (plan dans la salle sécurisée)</span></div>
             </li>
         </ul>
     </div>
@@ -573,7 +576,7 @@
             } else {
                 if (label) label.classList.remove('text-done');
             }
-            localStorage.setItem('cp_tracker_v2_' + index, cb.checked);
+            localStorage.setItem('cp_tracker_v3_' + index, cb.checked);
         });
 
         counter.textContent = `${checked} / ${total} complétés`;
@@ -583,7 +586,7 @@
     }
 
     checkboxes.forEach((cb, index) => {
-        const saved = localStorage.getItem('cp_tracker_v2_' + index);
+        const saved = localStorage.getItem('cp_tracker_v3_' + index);
         if (saved === 'true') {
             cb.checked = true;
         }
